@@ -236,7 +236,7 @@
 
     /* RULE 1: ONE HERO FOCAL POINT PER SCREEN */
     .hero {
-      border-radius: 30px; background: var(--glass-hero-bg); border: 1px solid var(--glass-hero-bd);
+      border-radius: 28px; background: var(--glass-hero-bg); border: 1px solid var(--glass-hero-bd);
       box-shadow: var(--glass-hero-shadow); backdrop-filter: blur(12px) saturate(195%); -webkit-backdrop-filter: blur(12px) saturate(195%);
       padding: 18px 18px 16px; margin-bottom: 14px;
     }
@@ -271,7 +271,7 @@
     .section-link:hover { color: var(--ink-1); }
 
     .panel {
-      border-radius: 26px; background: var(--glass-panel-bg); border: 1px solid var(--glass-panel-bd);
+      border-radius: 28px; background: var(--glass-panel-bg); border: 1px solid var(--glass-panel-bd);
       box-shadow: var(--glass-panel-shadow);
       backdrop-filter: blur(12px) saturate(195%); -webkit-backdrop-filter: blur(12px) saturate(195%);
       overflow: hidden; margin-bottom: 12px;
@@ -790,7 +790,7 @@ html[data-surface="light"] .chat-subbar {
   }
   .chat-hero {
     padding: 12px 12px 10px;
-    border-radius: 26px;
+    border-radius: 28px;
   }
   .chat-hero .hero-top {
     flex-wrap: nowrap;
