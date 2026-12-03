@@ -1,20 +1,20 @@
-/* The Stack v50.6.5 Control Room — network-first shell cache for Cloudflare Pages / GitHub Pages.
+/* The Stack v50.8.2 Boot Fix — network-first shell cache for Cloudflare Pages / GitHub Pages.
  * Always fetches fresh UI when online so pushes appear immediately on iPhone PWAs.
  */
-const CACHE = "the-stack-shell-v50.8.1-phone-ux";
+const CACHE = "the-stack-shell-v50.8.2-boot-fix";
 const SHELL = [
   "./",
   "./index.html",
-  "./bg-tahoe.svg?v=50.7.0-human-tabs",
-  "./chat.js?v=50.7.0-human-tabs",
-  "./app.js?v=50.7.0-human-tabs",
-  "./explore.js?v=50.7.0-human-tabs",
-  "./polish.js?v=50.7.0-human-tabs",
-  "./config.js?v=50.7.0-human-tabs",
-  "./style.css?v=50.7.0-human-tabs",
-  "./favicon.svg?v=50.7.0-human-tabs",
-  "./manifest.webmanifest?v=50.7.0-human-tabs",
-  "./icon-180.png?v=50.7.0-human-tabs",
+  "./bg-tahoe.svg?v=50.8.2-boot-fix",
+  "./chat.js?v=50.8.2-boot-fix",
+  "./app.js?v=50.8.2-boot-fix",
+  "./explore.js?v=50.8.2-boot-fix",
+  "./polish.js?v=50.8.2-boot-fix",
+  "./config.js?v=50.8.2-boot-fix",
+  "./style.css?v=50.8.2-boot-fix",
+  "./favicon.svg?v=50.8.2-boot-fix",
+  "./manifest.webmanifest?v=50.8.2-boot-fix",
+  "./icon-180.png?v=50.8.2-boot-fix",
   "./icon-192.png",
   "./icon-512.png"
 ];
