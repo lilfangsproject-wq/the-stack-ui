@@ -1,55 +1,67 @@
-/* The Stack v50.8.2 Boot Fix — network-first shell cache for Cloudflare Pages / GitHub Pages.
- * Always fetches fresh UI when online so pushes appear immediately on iPhone PWAs.
+/* The Stack — shell cache for the installable cloud app.
+ * Called by: static/app.js navigator.serviceWorker.register("./sw.js", { scope: "./" }).
+ * Purpose: cache UI shell including github_hub.js under GitHub Pages subpath /the-stack-ui/.
+ * Data: caches static assets only — no hub schema; hub via GitHub API in page JS.
+ * User: cloud access UI hub — no Mac / same Wi‑Fi required.
  */
-const CACHE = "the-stack-shell-v50.8.2-boot-fix";
+const CACHE = "the-stack-shell-v19-github-probe";
 const SHELL = [
-  "./",
   "./index.html",
-  "./bg-tahoe.svg?v=50.8.2-boot-fix",
-  "./chat.js?v=50.8.2-boot-fix",
-  "./app.js?v=50.8.2-boot-fix",
-  "./explore.js?v=50.8.2-boot-fix",
-  "./polish.js?v=50.8.2-boot-fix",
-  "./config.js?v=50.8.2-boot-fix",
-  "./style.css?v=50.8.2-boot-fix",
-  "./favicon.svg?v=50.8.2-boot-fix",
-  "./manifest.webmanifest?v=50.8.2-boot-fix",
-  "./icon-180.png?v=50.8.2-boot-fix",
+  "./cloud.html",
+  "./phone.html",
+  "./pair.html",
+  "./app.js",
+  "./github_hub.js",
+  "./style.css",
+  "./favicon.svg",
+  "./icon-512.png",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-180.png",
+  "./icon-maskable-512.png",
+  "./manifest.webmanifest",
 ];
 
 self.addEventListener("install", (event) => {
+  // Per-URL add: cache.addAll fails the whole install if one URL errors/redirects.
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE);
+      for (const url of SHELL) {
+        try {
+          await cache.add(url);
+        } catch {
+          /* skip missing/redirect-odd asset; shell still usable */
+        }
+      }
+    })()
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
+  const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Never cache GitHub API or local /api — cloud mode uses api.github.com (other origin).
   if (url.pathname.includes("/api/")) return;
 
-  // Network-first so UI pushes show immediately; fall back to cache offline.
   event.respondWith(
-    fetch(req, { cache: "no-store" })
+    fetch(event.request)
       .then((res) => {
-        if (res && res.ok) {
+        if (res.ok && event.request.method === "GET") {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy));
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(event.request).then((hit) => hit || caches.match("./index.html")))
   );
 });

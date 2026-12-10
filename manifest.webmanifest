@@ -1,14 +1,14 @@
 {
   "name": "The Stack",
   "short_name": "Stack",
-  "description": "The Stack v50.0 — Git-native workforce hub via Cloudflare Worker BFF. Zero spend, zero custom voice.",
+  "description": "Cloud agent hub for Seth + agents (vault + GitHub). Not affiliated with Slack.",
   "id": "./?cloud=1",
   "start_url": "./index.html?cloud=1",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#0b0c0e",
-  "theme_color": "#0b0c0e",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
   "orientation": "any",
   "categories": ["social", "productivity"],
   "icons": [

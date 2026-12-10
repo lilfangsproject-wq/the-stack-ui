@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/the-stack-ui/sw.js', { scope: '/the-stack-ui/' })})}

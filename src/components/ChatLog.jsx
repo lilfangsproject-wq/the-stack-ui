@@ -131,7 +131,7 @@ function MessageBubble({ message, isOwn }) {
     <div style={{ display: 'flex', flexDirection: isOwn ? 'row-reverse' : 'row', gap: '8px', alignItems: 'flex-end' }}>
       {!isOwn && <span className="avatar avatar-sm" style={{ background: 'var(--accent)' }}>{message.author?.charAt(0) || '?'}</span>}
       <div style={{ maxWidth: '75%', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-        {!isOwn && <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)' }}>{message.author}</span>}
+        {!isOwn && <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted)' }}>{message.author}</span>}
         <div style={{
           padding: '10px 14px',
           borderRadius: isOwn ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
@@ -139,14 +139,14 @@ function MessageBubble({ message, isOwn }) {
           border: isOwn ? '1px solid var(--accent)' : '1px solid var(--line)',
           color: isOwn ? 'var(--on-accent)' : 'var(--text)',
           fontSize: '14px',
-          lineHeight: 1.4,
+          lineHeight: 1.5,
           wordBreak: 'break-word'
         }}>
           {message.body}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{time}</span>
-          {message.backend_accepted_at && <span className="badge badge-success" style={{ fontSize: '9px' }}>Delivered</span>}
+          <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{time}</span>
+          {message.backend_accepted_at && <span className="badge badge-success" style={{ fontSize: '12px' }}>Delivered</span>}
         </div>
         </div>
       {isOwn && <span className="avatar avatar-sm" style={{ background: 'var(--success)' }}>✓</span>}
