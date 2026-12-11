@@ -223,6 +223,12 @@ function wantsCloudHub() {
   }
 }
 
+// The GitHub Pages copy has no /api of its own, so a health probe there only
+// logs a 404 and delays the cloud connect form. Skip the local path entirely.
+function servedFromPages() {
+  return /(^|\.)github\.io$/i.test(location.hostname);
+}
+
 function shellReady() {
   const shell = document.getElementById("shell");
   return Boolean(shell && !shell.classList.contains("hidden"));
@@ -950,7 +956,7 @@ async function boot() {
   const status = document.getElementById("boot-status");
   const retry = document.getElementById("boot-retry");
   retry.classList.add("hidden");
-  const forceCloud = wantsCloudHub();
+  const forceCloud = wantsCloudHub() || servedFromPages();
 
   if (typeof ghLoadCreds === "function") ghLoadCreds();
 
